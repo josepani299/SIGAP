@@ -26,6 +26,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/teachers/**").hasRole(Role.ADMIN.name())
+                        .requestMatchers("/api/v1/availabilities/**").hasRole(Role.PROFESOR.name())
                         .anyRequest().authenticated())
                 // Los errores 401 y 403 los responde GlobalExceptionHandler
                 .exceptionHandling(errors -> errors
