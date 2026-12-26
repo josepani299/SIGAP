@@ -14,4 +14,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     // Comprueba si ya existe un usuario con ese correo electrónico
     boolean existsByEmail(String email);
+
+    // Igual que la anterior, sin distinguir mayúsculas de minúsculas
+    boolean existsByEmailIgnoreCase(String email);
 }
