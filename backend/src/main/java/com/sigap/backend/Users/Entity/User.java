@@ -10,6 +10,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.Instant;
+
 // Indica que esta clase representa una entidad que se guardará en la base de datos
 @Entity
 
@@ -48,4 +50,11 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
+
+    // Fecha de baja lógica: null indica que el usuario está activo
+    private Instant deletedAt;
+
+    public boolean isActive() {
+        return deletedAt == null;
+    }
 }
