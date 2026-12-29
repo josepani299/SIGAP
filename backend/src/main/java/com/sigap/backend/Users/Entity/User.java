@@ -7,8 +7,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 // Indica que esta clase representa una entidad que se guardará en la base de datos
 @Entity
@@ -17,8 +18,10 @@ import lombok.Setter;
 @Table(name = "users")
 
 // Genera automáticamente los métodos getters y setters
-@Getter
-@Setter
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+
 public class User {
      // Identificador único del usuario (clave primaria)
     @Id
@@ -48,4 +51,6 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
+
+    
 }
