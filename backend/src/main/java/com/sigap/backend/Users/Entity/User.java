@@ -1,4 +1,5 @@
 package com.sigap.backend.Users.Entity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -7,46 +8,42 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
-// Indica que esta clase representa una entidad que se guardará en la base de datos
+// Representa la entidad de usuarios en la base de datos
 @Entity
-
-// Define el nombre de la tabla en PostgreSQL
 @Table(name = "users")
-
-// Genera automáticamente los métodos getters y setters
-@Getter
-@Setter
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class User {
-     // Identificador único del usuario (clave primaria)
-    @Id
 
-    // Genera automáticamente el ID al guardar un nuevo usuario
+    // Identificador único del usuario
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Nombre del usuario (campo obligatorio)
+    // Nombre del usuario
     @Column(nullable = false)
     private String firstName;
 
-    // Apellido del usuario (campo obligatorio)
+    // Apellido del usuario
     @Column(nullable = false)
     private String lastName;
 
-    // Correo electrónico (obligatorio y único)
+    // Correo electrónico único y obligatorio
     @Column(nullable = false, unique = true)
     private String email;
 
-    // Contraseña del usuario (se almacenará cifrada mediante BCrypt)
+    // Contraseña almacenada de forma cifrada
     @Column(nullable = false)
     private String password;
 
     // Rol del usuario: ALUMNO, PROFESOR o ADMIN
-    // Se almacena como texto en la base de datos
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
@@ -54,6 +51,7 @@ public class User {
     // Fecha de baja lógica: null indica que el usuario está activo
     private Instant deletedAt;
 
+    // Comprueba si el usuario está activo
     public boolean isActive() {
         return deletedAt == null;
     }

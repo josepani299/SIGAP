@@ -31,4 +31,7 @@ public class Student {
     @OneToOne(optional = false)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
+
+
+
 }
