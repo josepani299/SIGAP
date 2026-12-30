@@ -1,4 +1,4 @@
-package com.sigap.backend.Auth.dto.request;
+package com.sigap.backend.Auth.Dto;
  
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
