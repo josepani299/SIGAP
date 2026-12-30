@@ -7,8 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.sigap.backend.Auth.Exception.EmailAlreadyExistsException;
 import com.sigap.backend.Auth.Service.interfaces.AuthService;
-import com.sigap.backend.Auth.dto.request.RegisterRequest;
-import com.sigap.backend.Auth.dto.response.RegisterResponse;
+import com.sigap.backend.Auth.Dto.RegisterRequest;
+import com.sigap.backend.Auth.Dto.RegisterResponse;
 import com.sigap.backend.Student.Entity.Student;
 import com.sigap.backend.Student.Repository.StudentRepository;
 import com.sigap.backend.Users.Entity.Role;

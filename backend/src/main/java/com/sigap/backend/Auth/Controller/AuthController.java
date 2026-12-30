@@ -1,10 +1,12 @@
+package com.sigap.backend.Auth.Controller;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.sigap.backend.Auth.Service.interfaces.AuthService;
-import com.sigap.backend.Auth.dto.request.RegisterRequest;
-import com.sigap.backend.Auth.dto.response.RegisterResponse;
+import com.sigap.backend.Auth.Dto.RegisterRequest;
+import com.sigap.backend.Auth.Dto.RegisterResponse;
 import com.sigap.backend.Auth.Dto.LoginRequest;
 import com.sigap.backend.Auth.Dto.LoginResponse;
 import com.sigap.backend.Auth.Security.JwtUtil;
@@ -16,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.Locale;
 import java.util.Map;
 
 @RestController
@@ -43,9 +46,10 @@ public class AuthController {
             @Valid @RequestBody LoginRequest loginRequest) {
 
         User user = userRepository.findByEmail(
-                loginRequest.getCorreoElectronico());
+                loginRequest.getCorreoElectronico().toLowerCase(Locale.ROOT));
 
-        if (user == null || !passwordEncoder.matches(
+        // Un usuario dado de baja tampoco puede ingresar
+        if (user == null || !user.isActive() || !passwordEncoder.matches(
                 loginRequest.getContrasena(), user.getPassword())) {
 
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)

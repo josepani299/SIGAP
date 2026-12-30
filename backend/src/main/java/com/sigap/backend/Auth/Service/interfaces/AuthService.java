@@ -1,7 +1,7 @@
 package com.sigap.backend.Auth.Service.interfaces;
 
-import com.sigap.backend.Auth.dto.request.RegisterRequest;
-import com.sigap.backend.Auth.dto.response.RegisterResponse;
+import com.sigap.backend.Auth.Dto.RegisterRequest;
+import com.sigap.backend.Auth.Dto.RegisterResponse;
 
 public interface AuthService {
     RegisterResponse register(RegisterRequest request);
